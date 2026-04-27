@@ -1,0 +1,86 @@
+[
+  {
+    "id": "preliminares-3",
+    "title": "Caixa Preliminares 3",
+    "slug": "caixa-preliminares-3",
+    "description": "Seleção leve e divertida para quem quer começar com segurança.",
+    "shortDescription": "3 itens surpresa para descoberta.",
+    "imageUrl": "assets/Capa.png",
+    "price": 49.9,
+    "itemCount": 3,
+    "weightKg": 0.35,
+    "dimensions": {
+      "lengthCm": 20,
+      "widthCm": 16,
+      "heightCm": 9
+    },
+    "categoryId": "cat-entrada",
+    "active": true,
+    "featured": false,
+    "createdAt": "2026-04-27T18:04:26.944Z",
+    "updatedAt": "2026-04-27T18:04:26.947Z"
+  },
+  {
+    "id": "tentacao-5",
+    "title": "Caixa Tentação 5",
+    "slug": "caixa-tentacao-5",
+    "description": "Mais variedade para presentear ou apimentar a experiência.",
+    "shortDescription": "5 itens surpresa com mais variedade.",
+    "imageUrl": "assets/Capa.png",
+    "price": 89.9,
+    "itemCount": 5,
+    "weightKg": 0.55,
+    "dimensions": {
+      "lengthCm": 24,
+      "widthCm": 18,
+      "heightCm": 10
+    },
+    "categoryId": "cat-destaque",
+    "active": true,
+    "featured": false,
+    "createdAt": "2026-04-27T18:04:26.947Z",
+    "updatedAt": "2026-04-27T18:04:26.947Z"
+  },
+  {
+    "id": "seducao-10",
+    "title": "Caixa Sedução 10",
+    "slug": "caixa-seducao-10",
+    "description": "A opção mais vendida, com ótima percepção de valor e variedade.",
+    "shortDescription": "10 itens surpresa e experiência premium.",
+    "imageUrl": "assets/Capa.png",
+    "price": 169.9,
+    "itemCount": 10,
+    "weightKg": 0.9,
+    "dimensions": {
+      "lengthCm": 28,
+      "widthCm": 20,
+      "heightCm": 12
+    },
+    "categoryId": "cat-destaque",
+    "active": true,
+    "featured": true,
+    "createdAt": "2026-04-27T18:04:26.947Z",
+    "updatedAt": "2026-04-27T18:04:26.947Z"
+  },
+  {
+    "id": "luxuria-15",
+    "title": "Caixa Luxúria 15",
+    "slug": "caixa-luxuria-15",
+    "description": "Experiência completa para quem quer intensidade e exclusividade.",
+    "shortDescription": "15 itens surpresa na caixa premium.",
+    "imageUrl": "assets/Capa.png",
+    "price": 239.9,
+    "itemCount": 15,
+    "weightKg": 1.2,
+    "dimensions": {
+      "lengthCm": 32,
+      "widthCm": 22,
+      "heightCm": 14
+    },
+    "categoryId": "cat-premium",
+    "active": true,
+    "featured": false,
+    "createdAt": "2026-04-27T18:04:26.947Z",
+    "updatedAt": "2026-04-27T18:04:26.947Z"
+  }
+]

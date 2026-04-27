@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FunCherry | Admin</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="assets/Logo.png" />
+</head>
+<body data-page="admin">
+  <header class="topbar">
+    <div class="container nav">
+      <a href="/" class="brand">
+        <img src="assets/Logo.png" alt="Logo FunCherry" class="brand-logo" />
+        <div class="brand-text">
+          <strong>FunCherry</strong>
+          <span>Painel administrativo</span>
+        </div>
+      </a>
+      <nav class="menu">
+        <span class="user-chip" id="dashboard-user-chip">Admin</span>
+        <a class="btn btn-outline" href="/">Loja</a>
+        <button class="btn btn-ghost" id="dashboard-logout" type="button">Sair</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dashboard-shell">
+    <div class="container">
+      <section class="dashboard-section">
+        <div class="section-title">
+          <span>Controle</span>
+          <h2>Resumo da operação</h2>
+          <p>Pedidos, pagamentos, atendimento e progresso da loja em um só lugar.</p>
+        </div>
+
+        <div class="metrics-grid" id="metrics-grid"></div>
+
+        <div class="dashboard-toolbar">
+          <input class="dashboard-search" id="dashboard-search" type="search" placeholder="Buscar por cliente, pedido ou pacote" />
+          <div class="dashboard-actions">
+            <button class="btn btn-outline" id="refresh-dashboard" type="button">Atualizar</button>
+          </div>
+        </div>
+
+        <div class="dashboard-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Pedido</th>
+                <th>Cliente</th>
+                <th>Pacote</th>
+                <th>Pagamento</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="dashboard-orders-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="account-grid">
+          <div class="dashboard-card">
+            <h3>Alertas e conversas</h3>
+            <div class="messages-list" id="dashboard-notifications"></div>
+            <h3>Conversas recentes</h3>
+            <div class="messages-list" id="dashboard-conversations"></div>
+          </div>
+          <div class="dashboard-card">
+            <h3>Detalhe da conversa</h3>
+            <div class="summary-list dashboard-order-details" id="dashboard-order-details">
+              <div><span>Pedido</span><strong>Selecione um pedido</strong></div>
+            </div>
+            <div class="chat-messages" id="dashboard-chat-messages"></div>
+            <div class="dashboard-grid">
+              <div class="field">
+                <label for="tracking-code">Código de rastreio</label>
+                <input id="tracking-code" type="text" placeholder="Ex: AA123456789BR" />
+              </div>
+              <div class="field">
+                <label>&nbsp;</label>
+                <button class="btn btn-outline full" id="save-tracking" type="button">Salvar rastreio</button>
+              </div>
+            </div>
+            <form class="chat-form" id="dashboard-chat-form">
+              <textarea id="dashboard-chat-input" rows="3" placeholder="Responder cliente ou vendedor..."></textarea>
+              <button class="btn btn-primary" type="submit">Enviar resposta</button>
+            </form>
+            <button class="btn btn-outline btn-danger-soft" id="delete-order" type="button">Excluir pedido</button>
+            <p class="inline-feedback" id="dashboard-feedback"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <span>Equipe e acesso</span>
+          <h2>Usuários cadastrados</h2>
+          <p>Cadastre, edite, desative ou exclua clientes, vendedores e administradores.</p>
+        </div>
+
+        <div class="account-grid admin-users-grid">
+          <div class="dashboard-card">
+            <div class="section-inline-header">
+              <h3 id="user-form-title">Cadastrar usuário</h3>
+              <span class="status-pill info" id="users-count-badge">0 usuários</span>
+            </div>
+            <form class="auth-form compact-form" id="user-management-form">
+              <input id="managed-user-id" type="hidden" />
+              <div class="field">
+                <label for="managed-user-name">Nome</label>
+                <input id="managed-user-name" type="text" required />
+              </div>
+              <div class="field">
+                <label for="managed-user-email">E-mail</label>
+                <input id="managed-user-email" type="email" required />
+              </div>
+              <div class="dashboard-grid user-form-grid">
+                <div class="field">
+                  <label for="managed-user-role">Perfil</label>
+                  <select id="managed-user-role" class="dashboard-select">
+                    <option value="customer">Cliente</option>
+                    <option value="seller">Vendedor</option>
+                    <option value="admin">Administrador</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="managed-user-status">Status</label>
+                  <select id="managed-user-status" class="dashboard-select">
+                    <option value="active">Ativo</option>
+                    <option value="disabled">Desativado</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="managed-user-password">Senha</label>
+                <input id="managed-user-password" type="password" minlength="6" placeholder="Mínimo de 6 caracteres" />
+              </div>
+              <div class="auth-actions">
+                <button class="btn btn-primary" id="save-user" type="submit">Salvar usuário</button>
+                <button class="btn btn-outline" id="cancel-user-edit" type="button">Cancelar edição</button>
+              </div>
+              <p class="inline-feedback" id="users-feedback"></p>
+            </form>
+          </div>
+
+          <div class="dashboard-card">
+            <div class="section-inline-header">
+              <h3>Lista de usuários</h3>
+              <input class="dashboard-search users-search" id="users-search" type="search" placeholder="Buscar nome, e-mail ou perfil" />
+            </div>
+            <div class="dashboard-table compact-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Usuário</th>
+                    <th>Perfil</th>
+                    <th>Status</th>
+                    <th>Último acesso</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-users-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <span>Comercial</span>
+          <h2>Produtos, categorias, cupons e analytics</h2>
+          <p>Administra catálogo, categorias, campanhas e indicadores de venda no mesmo painel.</p>
+        </div>
+
+        <div class="account-grid">
+          <div class="dashboard-card">
+            <h3 id="product-form-title">Cadastrar produto</h3>
+            <form class="auth-form compact-form" id="product-management-form">
+              <input id="managed-product-id" type="hidden" />
+              <div class="field"><label for="managed-product-title">Título</label><input id="managed-product-title" type="text" required /></div>
+              <div class="field"><label for="managed-product-category">Categoria</label><select id="managed-product-category" class="dashboard-select"></select></div>
+              <div class="field"><label for="managed-product-price">Preço</label><input id="managed-product-price" type="number" step="0.01" required /></div>
+              <div class="field"><label for="managed-product-item-count">Itens</label><input id="managed-product-item-count" type="number" min="1" required /></div>
+              <div class="field"><label for="managed-product-weight">Peso (kg)</label><input id="managed-product-weight" type="number" step="0.01" required /></div>
+              <div class="dashboard-grid">
+                <div class="field"><label for="managed-product-length">Comprimento (cm)</label><input id="managed-product-length" type="number" step="0.1" required /></div>
+                <div class="field"><label for="managed-product-width">Largura (cm)</label><input id="managed-product-width" type="number" step="0.1" required /></div>
+              </div>
+              <div class="field"><label for="managed-product-height">Altura (cm)</label><input id="managed-product-height" type="number" step="0.1" required /></div>
+              <div class="field"><label for="managed-product-image">Imagem</label><input id="managed-product-image" type="text" placeholder="assets/Capa.png" /></div>
+              <div class="field"><label for="managed-product-short-description">Resumo</label><input id="managed-product-short-description" type="text" /></div>
+              <div class="field"><label for="managed-product-description">Descrição</label><textarea id="managed-product-description" rows="4"></textarea></div>
+              <div class="auth-actions">
+                <button class="btn btn-primary" type="submit">Salvar produto</button>
+                <button class="btn btn-outline" id="cancel-product-edit" type="button">Cancelar</button>
+              </div>
+              <p class="inline-feedback" id="products-feedback"></p>
+            </form>
+          </div>
+
+          <div class="dashboard-card">
+            <h3>Cupons e categorias</h3>
+            <form class="auth-form compact-form" id="coupon-management-form">
+              <input id="managed-coupon-id" type="hidden" />
+              <div class="field"><label for="managed-coupon-code">Código</label><input id="managed-coupon-code" type="text" required /></div>
+              <div class="dashboard-grid">
+                <div class="field"><label for="managed-coupon-type">Tipo</label><select id="managed-coupon-type" class="dashboard-select"><option value="percent">Percentual</option><option value="fixed">Valor fixo</option></select></div>
+                <div class="field"><label for="managed-coupon-value">Valor</label><input id="managed-coupon-value" type="number" step="0.01" required /></div>
+              </div>
+              <div class="field"><label for="managed-coupon-min-order">Pedido mínimo</label><input id="managed-coupon-min-order" type="number" step="0.01" value="0" /></div>
+              <div class="auth-actions">
+                <button class="btn btn-primary" type="submit">Salvar cupom</button>
+                <button class="btn btn-outline" id="cancel-coupon-edit" type="button">Cancelar</button>
+              </div>
+              <p class="inline-feedback" id="coupons-feedback"></p>
+            </form>
+            <form class="auth-form compact-form" id="category-management-form">
+              <div class="field"><label for="managed-category-name">Nova categoria</label><input id="managed-category-name" type="text" required /></div>
+              <div class="field"><label for="managed-category-description">Descrição</label><input id="managed-category-description" type="text" /></div>
+              <div class="auth-actions"><button class="btn btn-outline" type="submit">Adicionar categoria</button></div>
+              <p class="inline-feedback" id="categories-feedback"></p>
+            </form>
+            <div class="messages-list" id="dashboard-coupons-list"></div>
+          </div>
+        </div>
+
+        <div class="account-grid">
+          <div class="dashboard-card">
+            <h3>Produtos cadastrados</h3>
+            <div class="dashboard-table compact-table">
+              <table>
+                <thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Frete</th><th>Ações</th></tr></thead>
+                <tbody id="dashboard-products-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="dashboard-card">
+            <h3>Ranking e analytics</h3>
+            <div class="messages-list" id="dashboard-analytics-list"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/firebase-client.js"></script>
+  <script src="/dashboard.js" defer></script>
+</body>
+</html>

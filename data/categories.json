@@ -1,0 +1,20 @@
+[
+  {
+    "id": "cat-entrada",
+    "name": "Entrada",
+    "slug": "entrada",
+    "description": "Produtos para descoberta e presente."
+  },
+  {
+    "id": "cat-destaque",
+    "name": "Destaque",
+    "slug": "destaque",
+    "description": "Produtos mais vendidos."
+  },
+  {
+    "id": "cat-premium",
+    "name": "Premium",
+    "slug": "premium",
+    "description": "Experiências mais completas."
+  }
+]

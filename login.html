@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FunCherry | Login e cadastro</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="assets/Logo.png" />
+</head>
+<body data-page="login">
+  <main class="auth-shell">
+    <div class="auth-layout auth-layout-wide">
+      <section class="auth-card">
+        <span class="eyebrow">Conta do cliente</span>
+        <h1>Entre ou crie sua conta com endereço de entrega.</h1>
+        <p>
+          O cadastro já guarda o endereço principal para que a finalização da compra seja mais rápida e sem erro.
+        </p>
+        <div class="summary-list">
+          <div><span>Cadastro</span><strong>Endereço obrigatório</strong></div>
+          <div><span>Checkout</span><strong>Endereço puxado automaticamente</strong></div>
+          <div><span>Entrega</span><strong>Destinatário pode ser alterado no pedido</strong></div>
+        </div>
+        <a href="/" class="pill-link">Voltar para os produtos</a>
+      </section>
+
+      <section class="auth-card">
+        <div class="auth-split-grid">
+          <form class="auth-form" id="login-form">
+            <h2>Login</h2>
+            <div class="field">
+              <label for="login-email">E-mail</label>
+              <input id="login-email" name="email" type="email" required />
+            </div>
+            <div class="field">
+              <label for="login-password">Senha</label>
+              <input id="login-password" name="password" type="password" required />
+            </div>
+            <div class="auth-actions">
+              <button class="btn btn-primary full" type="submit">Entrar</button>
+            </div>
+            <p class="inline-feedback" id="login-feedback"></p>
+          </form>
+
+          <form class="auth-form auth-form-register" id="register-form">
+            <h2>Criar conta</h2>
+            <div class="field-grid register-grid">
+              <div class="field">
+                <label for="register-name">Nome completo</label>
+                <input id="register-name" name="name" type="text" required />
+              </div>
+              <div class="field">
+                <label for="register-phone">WhatsApp</label>
+                <input id="register-phone" name="phone" type="text" placeholder="(00) 00000-0000" required />
+              </div>
+              <div class="field">
+                <label for="register-email">E-mail</label>
+                <input id="register-email" name="email" type="email" required />
+              </div>
+              <div class="field">
+                <label for="register-password">Senha</label>
+                <input id="register-password" name="password" type="password" minlength="6" required />
+              </div>
+              <div class="field">
+                <label for="register-cep">CEP</label>
+                <input id="register-cep" name="cep" type="text" required />
+              </div>
+              <div class="field">
+                <label for="register-state">Estado</label>
+                <input id="register-state" name="state" type="text" required />
+              </div>
+              <div class="field field-span">
+                <label for="register-street">Rua</label>
+                <input id="register-street" name="street" type="text" required />
+              </div>
+              <div class="field">
+                <label for="register-number">Número</label>
+                <input id="register-number" name="number" type="text" required />
+              </div>
+              <div class="field">
+                <label for="register-complement">Complemento</label>
+                <input id="register-complement" name="complement" type="text" />
+              </div>
+              <div class="field">
+                <label for="register-district">Bairro</label>
+                <input id="register-district" name="district" type="text" required />
+              </div>
+              <div class="field">
+                <label for="register-city">Cidade</label>
+                <input id="register-city" name="city" type="text" required />
+              </div>
+              <div class="field field-span">
+                <label for="register-reference">Referência de entrega</label>
+                <input id="register-reference" name="reference" type="text" placeholder="Ex: portaria, casa ao lado da praça" />
+              </div>
+            </div>
+            <div class="auth-actions">
+              <button class="btn btn-primary full" type="submit">Cadastrar e continuar</button>
+            </div>
+            <p class="inline-feedback" id="register-feedback"></p>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="/firebase-client.js"></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
+

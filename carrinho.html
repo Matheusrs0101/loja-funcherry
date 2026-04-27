@@ -1,0 +1,273 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FunCherry | Sacola e checkout</title>
+  <meta name="description" content="Revise a sacola, confirme endereço, escolha PAC ou SEDEX e finalize seu pedido FunCherry." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="assets/Logo.png" />
+</head>
+<body data-page="cart">
+  <header class="topbar">
+    <div class="container nav">
+      <a href="/" class="brand">
+        <img src="assets/Logo.png" alt="Logo FunCherry" class="brand-logo" />
+        <div class="brand-text">
+          <strong>FunCherry</strong>
+          <span>Sacola e finalização</span>
+        </div>
+      </a>
+
+      <nav class="menu">
+        <a href="/">Produtos</a>
+        <a href="#checkout">Checkout</a>
+        <a href="#pedidos">Meus pedidos</a>
+        <span class="user-chip" id="user-chip">Visitante</span>
+        <a class="btn btn-outline" id="login-link" href="/login.html?next=/carrinho.html">Login</a>
+        <button class="btn btn-ghost hidden" id="logout-button" type="button">Sair</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section checkout-shell" id="checkout">
+      <div class="container">
+        <div class="section-title">
+          <span>Fluxo de compra</span>
+          <h2>Sacola, endereço, frete e pagamento</h2>
+          <p>Uma sequência curta e confortável para o cliente revisar tudo antes de pagar.</p>
+        </div>
+
+        <div class="checkout-steps">
+          <div class="step-pill active">1. Sacola</div>
+          <div class="step-pill">2. Login ou cadastro</div>
+          <div class="step-pill">3. Endereço e destinatário</div>
+          <div class="step-pill">4. PAC ou SEDEX</div>
+          <div class="step-pill">5. Pagamento</div>
+        </div>
+
+        <div class="checkout-layout">
+          <section class="orders-panel checkout-main">
+            <div class="section-mini-header">
+              <h3>Sacola</h3>
+              <a href="/" class="pill-link">Continuar comprando</a>
+            </div>
+            <div id="cart-panel" class="messages-list">
+              <p class="empty-state">Sua sacola está vazia.</p>
+            </div>
+
+            <div class="dashboard-card login-inline-card" id="checkout-auth-card">
+              <h3>Identificação</h3>
+              <p id="checkout-auth-message">Faça login ou crie sua conta para preencher o endereço automaticamente e seguir para o pagamento.</p>
+              <div class="order-actions">
+                <a href="/login.html?next=/carrinho.html" class="btn btn-primary">Entrar ou cadastrar</a>
+              </div>
+            </div>
+
+            <form class="custom-form checkout-form-modern" id="checkout-form">
+              <div class="section-mini-header">
+                <h3>Dados do pedido</h3>
+                <button class="btn btn-outline hidden" id="save-profile-button" type="button">Salvar endereço no cadastro</button>
+              </div>
+
+              <div class="field-grid checkout-grid">
+                <div class="field">
+                  <label for="customerName">Nome do cliente</label>
+                  <input id="customerName" name="customerName" type="text" required />
+                </div>
+                <div class="field">
+                  <label for="customerPhone">WhatsApp</label>
+                  <input id="customerPhone" name="customerPhone" type="text" required />
+                </div>
+                <div class="field field-span field-inline-header">
+                  <label for="recipientName">Quem vai receber</label>
+                  <button class="icon-edit-button" id="toggle-address-edit" type="button" aria-label="Editar endereço e entrega">?</button>
+                  <input id="recipientName" name="recipientName" type="text" required />
+                </div>
+              </div>
+
+              <div class="address-card" id="address-card">
+                <div class="section-mini-header">
+                  <h3>Endereço de entrega</h3>
+                  <span class="muted-text">Puxado do cadastro e editável antes de finalizar</span>
+                </div>
+                <div class="field-grid checkout-grid">
+                  <div class="field">
+                    <label for="customerCep">CEP</label>
+                    <input id="customerCep" name="customerCep" type="text" required />
+                  </div>
+                  <div class="field">
+                    <label for="customerState">Estado</label>
+                    <input id="customerState" name="customerState" type="text" required />
+                  </div>
+                  <div class="field field-span">
+                    <label for="customerAddress">Rua</label>
+                    <input id="customerAddress" name="customerAddress" type="text" required />
+                  </div>
+                  <div class="field">
+                    <label for="customerNumber">Número</label>
+                    <input id="customerNumber" name="customerNumber" type="text" required />
+                  </div>
+                  <div class="field">
+                    <label for="customerComplement">Complemento</label>
+                    <input id="customerComplement" name="customerComplement" type="text" />
+                  </div>
+                  <div class="field">
+                    <label for="customerDistrict">Bairro</label>
+                    <input id="customerDistrict" name="customerDistrict" type="text" required />
+                  </div>
+                  <div class="field">
+                    <label for="customerCity">Cidade</label>
+                    <input id="customerCity" name="customerCity" type="text" required />
+                  </div>
+                  <div class="field field-span">
+                    <label for="deliveryReference">Referência de entrega</label>
+                    <input id="deliveryReference" name="deliveryReference" type="text" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-grid checkout-grid">
+                <div class="field">
+                  <label for="profile">Perfil</label>
+                  <select id="profile" name="profile">
+                    <option>Feminino</option>
+                    <option>Masculino</option>
+                    <option>Casal hetero</option>
+                    <option>Casal lésbico</option>
+                    <option>Casal gay</option>
+                    <option>Solo feminino</option>
+                    <option>Solo masculino</option>
+                    <option>Presente surpresa</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="level">Nível</label>
+                  <select id="level" name="level">
+                    <option>Iniciante</option>
+                    <option>Intermediário</option>
+                    <option>Avançado</option>
+                    <option>Sem limites</option>
+                  </select>
+                </div>
+                <div class="field field-span">
+                  <label for="stylePreference">Estilo</label>
+                  <select id="stylePreference" name="stylePreference">
+                    <option>Romântico</option>
+                    <option>Sensual</option>
+                    <option>Picante</option>
+                    <option>Ousado</option>
+                    <option>Luxo</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="notes">Observações do pedido</label>
+                <textarea id="notes" name="notes" rows="4" placeholder="Alguma preferência importante para a composição da cesta?"></textarea>
+              </div>
+
+                            <div class="dashboard-card shipping-options-card">
+                <div class="section-mini-header">
+                  <h3>Cupom de desconto</h3>
+                </div>
+                <div class="field-grid checkout-grid">
+                  <div class="field field-span">
+                    <label for="couponCode">Cupom</label>
+                    <input id="couponCode" name="couponCode" type="text" placeholder="Digite seu cupom" />
+                  </div>
+                </div>
+                <div class="order-actions">
+                  <button class="btn btn-outline" id="apply-coupon-button" type="button">Aplicar cupom</button>
+                </div>
+                <p class="inline-feedback" id="coupon-feedback"></p>
+              </div>
+
+              <div class="dashboard-card shipping-options-card">
+                <div class="section-mini-header">
+                  <h3>Frete</h3>
+                  <button class="btn btn-outline" id="quote-button" type="button">Simular PAC e SEDEX</button>
+                </div>
+                <p class="muted-text" id="quote-result">Informe seu CEP para ver as opções de entrega.</p>
+                <div id="shipping-options" class="shipping-options-list">
+                  <p class="empty-state">As opções de frete vão aparecer aqui.</p>
+                </div>
+              </div>
+
+              <div class="form-actions checkout-actions">
+                <button class="btn btn-primary" id="checkout-button" type="submit">Ir para pagamento</button>
+                <a href="/" class="btn btn-outline">Continuar comprando</a>
+              </div>
+              <p class="inline-feedback" id="checkout-feedback"></p>
+            </form>
+          </section>
+
+          <aside class="summary-card checkout-summary-panel">
+            <span class="tag">Resumo</span>
+            <h3 id="summary-title">Sacola FunCherry</h3>
+            <div class="summary-list" id="summary-list">
+              <div><span>Produto</span><strong id="summary-items">Aguardando seleção</strong></div>
+              <div><span>Subtotal</span><strong id="summary-price">R$ 0,00</strong></div>
+              <div><span>Frete</span><strong id="summary-shipping">A calcular</strong></div>
+              <div><span>Total</span><strong id="summary-total">R$ 0,00</strong></div>
+              <div><span>Entrega</span><strong id="summary-shipping-service">Escolha PAC ou SEDEX</strong></div>
+            </div>
+            <p id="shipping-note">O cliente vê o endereço do cadastro e pode editar antes do pagamento.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="pedidos">
+      <div class="container account-grid">
+        <div>
+          <div class="section-title">
+            <span>Área do cliente</span>
+            <h2>Pedidos e acompanhamento</h2>
+            <p>Depois do pagamento, o cliente pode voltar aqui para acompanhar status, rastreio e falar com a equipe.</p>
+          </div>
+          <div class="orders-panel" id="orders-panel">
+            <p class="empty-state">Faça login para ver seus pedidos.</p>
+          </div>
+        </div>
+
+        <aside class="chat-panel">
+          <div class="chat-header">
+            <strong>Detalhes do pedido</strong>
+            <span id="chat-order-label">Selecione um pedido</span>
+          </div>
+          <div class="dashboard-card" id="customer-notifications-card">
+            <h3>Atualizações</h3>
+            <div class="messages-list" id="customer-notifications">
+              <p class="empty-state">As notificações do pedido vão aparecer aqui.</p>
+            </div>
+          </div>
+          <div class="summary-list" id="tracking-summary">
+            <div><span>Rastreio</span><strong>Aguardando postagem</strong></div>
+            <div><span>Status</span><strong>Aguardando seleção</strong></div>
+          </div>
+          <div class="chat-messages" id="chat-messages">
+            <p class="empty-state">As mensagens do pedido vão aparecer aqui.</p>
+          </div>
+          <div class="dashboard-card" id="status-timeline">
+            <h3>Andamento</h3>
+            <div class="messages-list" id="timeline-list">
+              <p class="empty-state">A linha do tempo vai aparecer aqui.</p>
+            </div>
+          </div>
+          <form class="chat-form" id="chat-form">
+            <textarea id="chat-input" rows="3" placeholder="Digite sua dúvida para a equipe..." disabled></textarea>
+            <button class="btn btn-primary" id="chat-submit" type="submit" disabled>Enviar mensagem</button>
+          </form>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/firebase-client.js"></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
+
+

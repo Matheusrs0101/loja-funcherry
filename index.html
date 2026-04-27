@@ -1,0 +1,186 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FunCherry | Produtos e avaliações</title>
+  <meta name="description" content="Cestas exclusivas FunCherry com compra simples, endereço seguro, frete PAC e SEDEX e acompanhamento do pedido." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="assets/Logo.png" />
+</head>
+<body data-page="store">
+  <header class="topbar">
+    <div class="container nav">
+      <a href="/" class="brand">
+        <img src="assets/Logo.png" alt="Logo FunCherry" class="brand-logo" />
+        <div class="brand-text">
+          <strong>FunCherry</strong>
+          <span>Compra discreta e acompanhada</span>
+        </div>
+      </a>
+
+      <nav class="menu">
+        <a href="#produtos">Produtos</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="/carrinho.html" class="pill-link cart-link">Sacola <span id="cart-count">0</span></a>
+        <span class="user-chip" id="user-chip">Visitante</span>
+        <a class="btn btn-outline" id="login-link" href="/login.html">Login</a>
+        <button class="btn btn-ghost hidden" id="logout-button" type="button">Sair</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact" id="inicio">
+      <div class="hero-bg"></div>
+      <div class="container hero-grid hero-grid-store">
+        <div class="hero-content">
+          <span class="eyebrow">Escolha, revise e finalize com tranquilidade</span>
+          <h1>Cestas exclusivas com fluxo simples, discreto e seguro.</h1>
+          <p>
+            Você escolhe a cesta, entra na sacola, confirma endereço, simula PAC ou SEDEX, paga e acompanha tudo sem fricção.
+          </p>
+          <div class="hero-actions">
+            <a href="#produtos" class="btn btn-primary">Ver produtos</a>
+            <a href="/carrinho.html" class="btn btn-outline">Ir para a sacola</a>
+          </div>
+        </div>
+
+        <aside class="hero-store-card">
+          <span class="tag">Compra confortável</span>
+          <h3>Como funciona</h3>
+          <div class="summary-list">
+            <div><span>1</span><strong>Escolha sua cesta</strong></div>
+            <div><span>2</span><strong>Revise na sacola</strong></div>
+            <div><span>3</span><strong>Confirme endereço e frete</strong></div>
+            <div><span>4</span><strong>Pague e acompanhe</strong></div>
+          </div>
+          <p>O endereço principal vem do cadastro, mas você pode ajustar antes de concluir o pedido.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="produtos">
+      <div class="container">
+        <div class="section-title center">
+          <span>Produtos</span>
+          <h2>Escolha a cesta ideal</h2>
+          <p>Catálogo direto, sem distrações, para o cliente decidir com confiança.</p>
+        </div>
+
+        <div class="plans-grid store-products-grid" id="store-products-grid">
+          <article class="plan-card product-card">
+            <span class="plan-top">Entrada</span>
+            <h3>Caixa Preliminares 3</h3>
+            <div class="price">R$ 49,90</div>
+            <p>Seleção leve e divertida para presentear ou começar a explorar.</p>
+            <ul>
+              <li>3 itens surpresa</li>
+              <li>Perfil personalizado</li>
+              <li>Envio discreto</li>
+              <li>Compra rápida pela sacola</li>
+            </ul>
+            <div class="product-card-actions">
+              <button class="btn btn-primary full add-to-cart" data-package="preliminares-3" type="button">Adicionar à sacola</button>
+            </div>
+          </article>
+
+          <article class="plan-card product-card">
+            <span class="plan-top">Mais romântica</span>
+            <h3>Caixa Tentação 5</h3>
+            <div class="price">R$ 89,90</div>
+            <p>Mais variedade para surpreender com um presente marcante e elegante.</p>
+            <ul>
+              <li>5 itens surpresa</li>
+              <li>Boa para casal</li>
+              <li>Prazo e frete no checkout</li>
+              <li>Rastreamento após envio</li>
+            </ul>
+            <div class="product-card-actions">
+              <button class="btn btn-primary full add-to-cart" data-package="tentacao-5" type="button">Adicionar à sacola</button>
+            </div>
+          </article>
+
+          <article class="plan-card featured product-card">
+            <span class="badge">Mais vendida</span>
+            <span class="plan-top">Destaque</span>
+            <h3>Caixa Sedução 10</h3>
+            <div class="price">R$ 169,90</div>
+            <p>Equilíbrio entre valor, impacto e variedade para uma experiência premium.</p>
+            <ul>
+              <li>10 itens surpresa</li>
+              <li>Mais opções na caixa</li>
+              <li>Checkout com pagamento online</li>
+              <li>Acompanhamento completo</li>
+            </ul>
+            <div class="product-card-actions">
+              <button class="btn btn-primary full add-to-cart" data-package="seducao-10" type="button">Adicionar à sacola</button>
+            </div>
+          </article>
+
+          <article class="plan-card product-card">
+            <span class="plan-top">Premium</span>
+            <h3>Caixa Luxúria 15</h3>
+            <div class="price">R$ 239,90</div>
+            <p>Experiência mais intensa, sofisticada e completa para quem quer ir além.</p>
+            <ul>
+              <li>15 itens surpresa</li>
+              <li>Maior percepção de valor</li>
+              <li>Frete PAC ou SEDEX</li>
+              <li>Status do pedido na área do cliente</li>
+            </ul>
+            <div class="product-card-actions">
+              <button class="btn btn-primary full add-to-cart" data-package="luxuria-15" type="button">Adicionar à sacola</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="avaliacoes">
+      <div class="container">
+        <div class="section-title center">
+          <span>Segurança</span>
+          <h2>Comentários que ajudam a vender</h2>
+          <p>Prova social e experiência de compra clara trazem segurança para o cliente decidir.</p>
+        </div>
+
+        <div class="shipping-grid testimonials-grid">
+          <article class="ship-card testimonial-card">
+            <strong>"Chegou muito bem embalado"</strong>
+            <p>“A compra foi rápida, o frete apareceu certinho e eu consegui acompanhar tudo depois.”</p>
+            <span class="muted-text">Cliente verificada • Caixinha Sedução 10</span>
+          </article>
+          <article class="ship-card testimonial-card featured-mini">
+            <strong>"Fluxo simples e discreto"</strong>
+            <p>“Gostei porque fiz cadastro, confirmei meu endereço e finalizei sem ficar perdida.”</p>
+            <span class="muted-text">Cliente verificada • Caixa Tentação 5</span>
+          </article>
+          <article class="ship-card testimonial-card">
+            <strong>"Paguei e acompanhei tudo"</strong>
+            <p>“Depois do pagamento foi fácil ver status, rastreio e falar com a loja quando precisei.”</p>
+            <span class="muted-text">Cliente verificada • Caixa Luxúria 15</span>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <strong>FunCherry</strong>
+        <p>Cestas exclusivas com compra confortável, envio discreto e acompanhamento completo.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/carrinho.html">Sacola</a>
+        <a href="/login.html">Login e cadastro</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/firebase-client.js"></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
+

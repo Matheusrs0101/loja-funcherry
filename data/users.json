@@ -1,0 +1,20 @@
+[
+  {
+    "id": "usr_05ea3b397a55",
+    "name": "Administrador FunCherry",
+    "email": "admin@funcherry.com",
+    "role": "admin",
+    "passwordHash": "c18abdede69a7dd4dcb94490aff08c21:4732a12d6130ec6f714a64f096e433e098997b57053d578d24a3a30b506d96eade5a211947139fe22a2af225e843adcc21b916189a705f72af05597d7356ee59",
+    "createdAt": "2026-04-10T16:58:22.785Z",
+    "lastLoginAt": "2026-04-27T18:12:58.724Z",
+    "updatedAt": "2026-04-27T18:12:58.724Z"
+  },
+  {
+    "id": "usr_5a7559615f89",
+    "name": "Vendedor FunCherry",
+    "email": "vendedor@funcherry.com",
+    "role": "seller",
+    "passwordHash": "23271df41e77ce81949fad5d57d4b06b:ea198ffcfc1e1aefff576d5fb9a346bac24ee63fb73a263daa17a87d8f26e69702c5176d2951e9bfd58089434742749fd7f7e01d3a1afa9dcc1a30e056753777",
+    "createdAt": "2026-04-10T16:58:22.889Z"
+  }
+]

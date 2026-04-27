@@ -1,0 +1,13 @@
+{
+  "name": "funcherry-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Loja FunCherry com pedidos, login, chat e integração pronta para Mercado Pago.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "firebase": "^12.12.0"
+  }
+}
